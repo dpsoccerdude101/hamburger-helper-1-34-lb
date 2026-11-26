@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Homemade Hamburger Helper for 1.34 lb of Beef</title>
+<meta name="description" content="One-pot hamburger helper, ad-free, scaled from 1 lb to 1.34 lb of 85/15 ground beef: 4 cups broth, 1 1/3 cups macaroni, 2 2/3 cups cheddar.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23c9761b'/%3E%3Ctext x='16' y='24' font-size='21' text-anchor='middle' fill='%23fff8ec' font-family='Georgia,serif'%3Eh%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#fdf9f2;
+  --card:#fffdf8;
+  --ink:#231b12;
+  --ink-soft:#6d5d4b;
+  --line:#e6d8c3;
+  --accent:#c9761b;
+  --accent-ink:#8f4f08;
+  --flag:#a8760a;
+  --flag-bg:#fdf3d9;
+  --ok:#3f6b3f;
+  --col:34rem;
+  --pad:1.15rem;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font:400 17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  padding-bottom:calc(132px + env(safe-area-inset-bottom));
+}
+.wrap{max-width:var(--col);margin:0 auto;padding:0 var(--pad)}
+header{padding:1.6rem 0 1.1rem}
+.eyebrow{
+  font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent-ink);font-weight:700;margin:0 0 .5rem
+}
+h1{
+  font:700 1.62rem/1.15 Georgia,"Times New Roman",serif;
+  margin:0 0 .6rem;letter-spacing:-.01em
+}
+.sub{margin:0;color:var(--ink-soft);font-size:.95rem}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin:.9rem 0 0;padding:0;list-style:none}
+.chips li{text-align:center}
+.chips li{
+  border:1px solid var(--line);background:var(--card);
+  padding:.3rem .55rem;border-radius:2px;font-size:.78rem;color:var(--ink-soft)
+}
+.chips b{color:var(--ink)}
+
+section{margin:1.7rem 0 0}
+h2{
+  font:700 .78rem/1 sans-serif;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--accent-ink);margin:0 0 .8rem;padding-bottom:.45rem;border-bottom:1px solid var(--line)
+}
+
+/* batch spec */
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:0}
+.spec div{
+  background:var(--card);border:1px solid var(--line);border-radius:2px;
+  padding:.6rem .7rem;font-size:.8rem;color:var(--ink-soft)
+}
+.spec b{display:block;font-size:1rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.spec div.key{border-color:var(--accent);background:#fdf0dd}
+.spec div.key b{color:var(--accent-ink)}
+
+/* scaling table */
+table.scale{width:100%;border-collapse:collapse;font-size:.88rem}
+table.scale th,table.scale td{padding:.45rem .3rem;border-bottom:1px solid var(--line);text-align:left}
+table.scale th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+table.scale td:last-child,table.scale th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+table.scale tr.you td{background:#fdf0dd;font-weight:700;color:var(--accent-ink)}
+table.scale caption{caption-side:bottom;font-size:.78rem;color:var(--ink-soft);text-align:left;padding-top:.5rem}
+
+/* ingredients */
+ul.ing{list-style:none;margin:0;padding:0}
+label.pick{
+  display:flex;gap:.7rem;align-items:flex-start;
+  padding:.65rem .1rem;min-height:46px;
+  border-bottom:1px solid var(--line);cursor:pointer
+}
+label.pick:last-of-type{border-bottom:0}
+label.pick input{
+  appearance:none;-webkit-appearance:none;flex:0 0 auto;
+  width:24px;height:24px;margin:.12rem 0 0;
+  border:2px solid #c9b6a0;border-radius:2px;background:var(--card);cursor:pointer
+}
+label.pick input:checked{background:var(--accent);border-color:var(--accent)}
+label.pick input:checked::after{
+  content:"";display:block;width:5px;height:10px;
+  margin:2px auto 0;border:solid #fff8ec;border-width:0 2px 2px 0;transform:rotate(45deg)
+}
+label.pick .txt{flex:1}
+label.pick .qty{font-weight:700;color:var(--accent-ink)}
+label.pick small{display:block;color:var(--ink-soft);font-size:.85rem}
+label.pick.done .txt{opacity:.42;text-decoration:line-through}
+.progress{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:.8rem;color:var(--ink-soft);margin:.7rem 0 0
+}
+.bar{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin-top:.4rem}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+
+/* mise en place */
+h3.sub3{
+  font:700 .8rem/1.3 sans-serif;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--flag);margin:1.1rem 0 .2rem;padding-top:.6rem;border-top:1px solid var(--line)
+}
+/* steps */
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.steps li{
+  counter-increment:s;position:relative;
+  padding:.85rem 0 .85rem 2.5rem;border-bottom:1px solid var(--line)
+}
+ol.steps li:last-child{border-bottom:0}
+ol.steps li::before{
+  content:counter(s);position:absolute;left:0;top:.85rem;
+  width:1.6rem;height:1.6rem;line-height:1.6rem;text-align:center;
+  background:var(--accent);color:#fff8ec;border-radius:2px;
+  font:700 .82rem/1.6 sans-serif
+}
+ol.steps .warn{color:var(--flag);font-weight:600}
+
+/* notes */
+.notes{margin:0;padding:0;list-style:none}
+.notes li{
+  padding:.6rem .75rem;margin:0 0 .5rem;
+  background:var(--card);border-left:3px solid var(--line);border-radius:2px;font-size:.94rem
+}
+.notes li.hot{border-left-color:var(--flag);background:var(--flag-bg)}
+.notes b{color:var(--accent-ink)}
+
+/* timer */
+.timer{
+  margin:0;padding:1rem;background:var(--card);border:1px solid var(--line);border-radius:2px
+}
+.clock{
+  font:700 2.4rem/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  letter-spacing:.02em;color:var(--ink)
+}
+.state{font-size:.88rem;color:var(--ink-soft);min-height:1.4em;margin:.35rem 0 0}
+.timer.warn .clock,.timer.warn .state{color:var(--flag)}
+.timer.now .clock,.timer.now .state{color:var(--accent)}
+.trow{display:flex;gap:.5rem;margin-top:.8rem}
+.trow button{
+  font:inherit;font-weight:700;font-size:.9rem;
+  padding:.75rem 1rem;min-height:48px;border-radius:2px;cursor:pointer;
+  border:1px solid var(--accent);background:var(--accent);color:#fff8ec
+}
+.trow button.ghost{background:var(--card);color:var(--accent-ink)}
+
+footer{
+  margin:2rem 0 0;padding:1.1rem 0 0;border-top:1px solid var(--line);
+  font-size:.86rem;color:var(--ink-soft)
+}
+footer a{color:var(--accent-ink);overflow-wrap:anywhere}
+footer p{margin:.35rem 0}
+
+/* fixed bar */
+.jump{
+  position:fixed;left:0;right:0;
+  bottom:calc(16px + env(safe-area-inset-bottom));
+  padding:0 var(--pad);pointer-events:none
+}
+.jump .inner{max-width:var(--col);margin:0 auto;pointer-events:auto}
+.jump .btn{
+  display:block;width:100%;min-height:52px;
+  font:inherit;font-weight:700;font-size:1rem;
+  background:var(--accent);color:#fff8ec;
+  border:1px solid var(--accent);border-radius:2px;cursor:pointer;
+  box-shadow:0 6px 18px rgba(60,30,15,.18)
+}
+.jump.started .btn{background:var(--card);color:var(--accent-ink)}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Stovetop &middot; one pot &middot; no oven</p>
+  <h1>Homemade Hamburger Helper</h1>
+  <p class="sub">Natasha's one-pot macaroni and cheddar, ad-free, scaled &times;1.34 to <b>1.34 lb of 85/15</b> beef.</p>
+  <ul class="chips">
+    <li><b>1.34 lb</b> beef</li>
+    <li><b>5 qt</b> pot</li>
+    <li><b>13 to 15 min</b> simmer</li>
+    <li><b>5 to 6</b> servings</li>
+  </ul>
+</header>
+
+<section>
+  <h2>1. Your batch</h2>
+  <div class="spec">
+    <div class="key"><b>1.34 lb</b>85/15 ground beef (21.4 oz, 608 g)</div>
+    <div><b>5 qt</b>wide pot or Dutch oven</div>
+    <div><b>4 cups</b>beef broth, one quart</div>
+    <div><b>~2 qt</b>finished, about 8 cups</div>
+  </div>
+</section>
+
+<section>
+  <h2>2. Where the numbers come from</h2>
+  <p class="sub" style="margin:0 0 .7rem">The source is written for 1 lb of extra-lean beef and serves 4. You have 1.34 lb, so the factor is <b>1.34</b> (21.44 oz &divide; 16 oz) and every amount moves with it &mdash; the meat, the pasta, the broth and the cheese. What makes the pot work is the ratio, not the totals: 3 cups of broth per cup of dry macaroni, 3 cups per pound of beef. Both survive the scaling untouched.</p>
+  <table class="scale">
+    <caption>Paste &times;1.34 is a hair over 2 heaping tbsp, so it is written as 2 tbsp + 2 tsp and nothing hinges on the difference. Broth lands at 4.02 cups and is written as one quart.</caption>
+    <thead><tr><th>Ingredient</th><th>Source, 1 lb</th><th>Yours, 1.34 lb</th></tr></thead>
+    <tbody>
+      <tr class="you"><td>Ground beef</td><td>1 lb</td><td>1.34 lb &middot; 21.4 oz</td></tr>
+      <tr><td>Beef broth</td><td>3 cups</td><td>4 cups</td></tr>
+      <tr><td>Elbow macaroni, dry</td><td>1 cup</td><td>1&frac13; cups &middot; 4&frac12; oz</td></tr>
+      <tr><td>Sharp cheddar, grated</td><td>2 cups</td><td>2&frac23; cups &middot; 10&frac12; oz</td></tr>
+      <tr><td>Onion, medium</td><td>&frac12;</td><td>&frac23; &middot; 3&frac12; oz</td></tr>
+      <tr><td>Tomato paste</td><td>2 heaping tbsp</td><td>2 heaping tbsp + 2 tsp</td></tr>
+      <tr><td>Garlic powder</td><td>&frac12; tsp</td><td>&frac23; tsp</td></tr>
+      <tr><td>Chili powder</td><td>&frac12; tsp</td><td>&frac23; tsp</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>3. Mise en place</h2>
+  <p class="sub" style="margin:0 0 .9rem">Six things, and after that the pot does not stop moving: brown, paste, broth, pasta, cheese. Measure before the burner is on or you will measure over a hot pot.</p>
+  <h3 class="sub3">No heat needed &middot; 15 minutes</h3>
+  <ul class="ing" id="mise">
+    <li><label class="pick"><input type="checkbox" data-k="m1"><span class="txt"><span class="qty">Board</span> onion, chopped<small>&frac23; of a medium onion, about 3&frac12; oz / 100 g. Sweet or Vidalia if you have one; the source's preference and it browns without turning bitter.</small></span></label></li>
+    <li><label class="pick"><input type="checkbox" data-k="m2"><span class="txt"><span class="qty">Ramekin</span> tomato paste and both spices<small>2 heaping tbsp + 2 tsp paste, &frac23; tsp garlic powder, &frac23; tsp chili powder. They go in as one dump 60 seconds after the beef, so one dish is the whole point.</small></span></label></li>
+    <li><label class="pick"><input type="checkbox" data-k="m3"><span class="txt"><span class="qty">Pitcher</span> beef broth<small>4 cups, one quart. Measured now because the pot goes from browning straight to a boil with no pause to measure in.</small></span></label></li>
+    <li><label class="pick"><input type="checkbox" data-k="m4"><span class="txt"><span class="qty">Bowl</span> elbow macaroni<small>1&frac13; cups dry, about 4&frac12; oz / 130 g. Elbows only: the 3:1 liquid ratio and the 13 to 15 minutes are both tuned to them.</small></span></label></li>
+    <li><label class="pick"><input type="checkbox" data-k="m5"><span class="txt"><span class="qty">Plate</span> grated cheddar<small>2&frac23; cups, about 10&frac12; oz / 300 g, sharp. The source grates it during the simmer to save a prep step; grating it now costs one plate and buys you five uninterrupted minutes of stirring.</small></span></label></li>
+  </ul>
+  <h3 class="sub3">Line up at the stove &middot; seconds</h3>
+  <ul class="ing" id="stove">
+    <li><label class="pick"><input type="checkbox" data-k="m6"><span class="txt"><span class="qty">Your pot</span> the beef<small>1.34 lb 85/15, broken into rough chunks and already in the pot with a good pinch of salt. Out of the fridge ten minutes early so it browns instead of steaming.</small></span></label></li>
+  </ul>
+  <div class="progress"><span id="count">0 of 6 placed</span><span>Paste and spices share the ramekin</span></div>
+  <div class="bar"><i id="barfill"></i></div>
+</section>
+
+<section>
+  <h2>4. Method &middot; one pot, no lid, 30 minutes</h2>
+  <ol class="steps">
+    <li><b>Beef and onion &rarr; pot.</b> Medium-high, <b>7 to 10 minutes</b>, breaking the meat up with a spoon as it goes. 85/15 throws noticeably more fat than the source's 90%+; when the pan is wet, tilt it and spoon off all but a thin film. <span class="warn">Do not drain it dry &mdash; the paste needs fat to fry in.</span></li>
+    <li><b>Ramekin &rarr; pot.</b> Tomato paste, garlic powder, chili powder. <b>60 seconds</b>, stirring constantly, until the paste darkens and smells sweet. This is the only place the spices toast; dumped in cold with the broth they taste flat.</li>
+    <li><b>Pitcher &rarr; pot.</b> Heat to high and scrape the browned bits off the bottom as it comes up. Bring to a full boil.</li>
+    <li><b>Bowl &rarr; pot.</b> Macaroni in, stir once, drop to a rapid simmer &mdash; medium, not a rolling boil. <b>Uncovered, 13 to 15 minutes</b>, stirring every 2 minutes and scraping the bottom. <span class="warn">Stirring is what keeps the elbows from gluing to the pot; a still pot burns.</span></li>
+    <li><b>Plate &rarr; pot, off the heat.</b> Cheese a handful at a time, stirring until each handful disappears before the next. <span class="warn">Heat off, or the cheddar breaks and goes grainy.</span> Salt and pepper now, after the cheese, not before.</li>
+    <li><b>Rest 2 to 3 minutes</b> off the heat. It tightens as it sits; serve straight from the pot.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>5. Simmer timer</h2>
+  <div class="timer" id="timerbox">
+    <div class="clock" id="clock">00:00</div>
+    <p class="state" id="state">Start it the moment the macaroni goes in. Bite a piece at 13 minutes; the pot is done at 15.</p>
+    <div class="trow">
+      <button type="button" id="tstart">Start</button>
+      <button type="button" class="ghost" id="treset">Reset</button>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>6. Notes worth reading</h2>
+  <ul class="notes">
+    <li class="hot"><b>What 85/15 changes: one step.</b> At 15% fat it renders about 0.8 oz more fat per pound than 90/10, roughly 1.1 oz extra across this batch, and most of it ends up in the pan. Spoon it off in step 1; leave a film so the tomato paste fries instead of scorching. Nothing else in the recipe moves.</li>
+    <li class="hot"><b>The liquid is the recipe.</b> 3 cups of broth per cup of dry elbows is the tested ratio; more and you get soup, less and it scorches before the pasta is tender. If it is running dry with time on the clock, add &frac12; cup at a time &mdash; the source's own fix.</li>
+    <li class="hot"><b>Elbows, not shells or penne.</b> Wall thickness sets the 13 to 15 minutes. Change the shape and both the time and the liquid become guesses.</li>
+    <li class="hot"><b>No milk, by design.</b> The cheddar alone carries the sauce. Milk is what pushes this toward the boxed texture, thin and pale.</li>
+    <li>Grainy sauce is heat, not the cheese. Off the burner, low, a handful at a time.</li>
+    <li>Salt last. Cheddar is already salty; taste after the cheese, then decide.</li>
+    <li>Leftovers keep 3 to 4 days, and the pasta keeps drinking broth. Reheat low with a splash of broth. Do not freeze it; cooked pasta does not come back.</li>
+    <li>Stir at the end more than you think: the starch that thickens the sauce is sitting on the bottom of the pot.</li>
+  </ul>
+</section>
+
+<footer>
+  <p>Source: <a href="https://www.saltandlavender.com/homemade-hamburger-helper-recipe/">Homemade Hamburger Helper Recipe &mdash; Natasha Bull, Salt &amp; Lavender</a> (live page, not an archive copy). Quantities and method are hers; the 1.34&times; scaling and the 85/15 beef are yours.</p>
+  <p>Not affiliated with Betty Crocker. Hamburger Helper is their trademark; this is a from-scratch version of the idea.</p>
+  <p>No ads, no autoplay, no life story before the recipe.</p>
+</footer>
+
+</div>
+
+<div class="jump" id="bar">
+  <div class="inner">
+    <button type="button" class="btn" id="jumpbtn">Jump to the simmer timer</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var LS_KEY = "hamburger-helper-1-34-mise-v1";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('#mise input[type=checkbox], #stove input[type=checkbox]'));
+  var countEl = document.getElementById('count');
+  var barFill = document.getElementById('barfill');
+
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(LS_KEY) || "{}") || {}; } catch (e) { saved = {}; }
+
+  function paint(){
+    var n = 0;
+    boxes.forEach(function(b){
+      var row = b.closest('label');
+      if (b.checked) { row.classList.add('done'); n++; }
+      else { row.classList.remove('done'); }
+    });
+    countEl.textContent = n + " of " + boxes.length + " placed";
+    barFill.style.width = Math.round((n / boxes.length) * 100) + "%";
+  }
+
+  boxes.forEach(function(b){
+    if (saved[b.getAttribute('data-k')]) { b.checked = true; }
+    b.addEventListener('change', function(){
+      saved[b.getAttribute('data-k')] = b.checked;
+      try { localStorage.setItem(LS_KEY, JSON.stringify(saved)); } catch (e) {}
+      paint();
+    });
+  });
+  paint();
+
+  var EDGE = 13 * 60, DONE = 15 * 60;
+  var t0 = null, tick = null;
+  var clock = document.getElementById('clock');
+  var state = document.getElementById('state');
+  var box = document.getElementById('timerbox');
+  var startBtn = document.getElementById('tstart');
+  var jumpBar = document.getElementById('bar');
+
+  function idleText(){
+    return "Start it the moment the macaroni goes in. Bite a piece at 13 minutes; the pot is done at 15.";
+  }
+  function fmt(s){
+    var m = Math.floor(s / 60), r = s % 60;
+    return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r;
+  }
+  function ring(){
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) { return; }
+      var ctx = new Ctx();
+      var osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = "sine"; osc.frequency.value = 660;
+      gain.gain.value = 0.08;
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start();
+      setTimeout(function(){ osc.stop(); ctx.close(); }, 420);
+    } catch (e) {}
+    if (navigator.vibrate) { navigator.vibrate(400); }
+  }
+  function render(){
+    var s = Math.floor((Date.now() - t0) / 1000);
+    clock.textContent = fmt(s);
+    box.classList.remove('warn', 'now');
+    if (s < EDGE) {
+      state.textContent = "Simmering uncovered on medium. Stir every 2 minutes, scraping the bottom.";
+    } else if (s < DONE) {
+      box.classList.add('warn');
+      state.textContent = "13 min. Bite a piece: tender with a little resistance. Liquid should be nearly gone.";
+    } else {
+      box.classList.add('now');
+      state.textContent = "15 min. Off the heat, then the cheddar a handful at a time.";
+    }
+  }
+  startBtn.addEventListener('click', function(){
+    if (tick) { return; }
+    t0 = Date.now();
+    jumpBar.classList.add('started');
+    startBtn.textContent = "Running";
+    render();
+    tick = setInterval(function(){
+      var s = Math.floor((Date.now() - t0) / 1000);
+      if (s === EDGE || s === DONE) { ring(); }
+      render();
+    }, 1000);
+  });
+  function reset(){
+    if (tick) { clearInterval(tick); tick = null; }
+    t0 = null;
+    clock.textContent = "00:00";
+    box.classList.remove('warn', 'now');
+    state.textContent = idleText();
+    startBtn.textContent = "Start";
+    jumpBar.classList.remove('started');
+  }
+  document.getElementById('treset').addEventListener('click', reset);
+  document.getElementById('jumpbtn').addEventListener('click', function(){
+    box.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+})();
+</script>
+</body>
+</html>
